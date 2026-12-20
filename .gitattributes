@@ -1,0 +1,4 @@
+*.wwyl binary
+*.f32 binary
+*.png binary
+*.csv -text
