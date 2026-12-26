@@ -1,0 +1,23 @@
+Max native/torch logit difference: 1.9073486328125e-06
+1 episodes 56 routes 1040 hit/reclaim/escape/fall [6, 2, 1, 6] seconds 0.5
+5 episodes 280 routes 4756 hit/reclaim/escape/fall [47, 9, 8, 53] seconds 1.7
+10 episodes 560 routes 9617 hit/reclaim/escape/fall [83, 19, 15, 90] seconds 3.2
+15 episodes 840 routes 14429 hit/reclaim/escape/fall [126, 31, 23, 133] seconds 4.6
+20 episodes 1120 routes 19264 hit/reclaim/escape/fall [161, 38, 31, 172] seconds 6.1
+25 episodes 1400 routes 24021 hit/reclaim/escape/fall [209, 45, 41, 215] seconds 7.4
+30 episodes 1680 routes 28754 hit/reclaim/escape/fall [250, 56, 46, 258] seconds 8.8
+35 episodes 1960 routes 33573 hit/reclaim/escape/fall [301, 67, 53, 308] seconds 10.8
+40 episodes 2240 routes 38224 hit/reclaim/escape/fall [338, 73, 61, 356] seconds 12.1
+45 episodes 2520 routes 43042 hit/reclaim/escape/fall [369, 80, 64, 398] seconds 13.5
+50 episodes 2800 routes 47925 hit/reclaim/escape/fall [408, 89, 66, 436] seconds 14.7
+55 episodes 3080 routes 52588 hit/reclaim/escape/fall [460, 100, 71, 483] seconds 16.4
+60 episodes 3360 routes 57398 hit/reclaim/escape/fall [497, 104, 76, 523] seconds 18.0
+65 episodes 3640 routes 62087 hit/reclaim/escape/fall [539, 111, 84, 566] seconds 20.2
+70 episodes 3920 routes 66901 hit/reclaim/escape/fall [579, 116, 94, 613] seconds 21.6
+75 episodes 4200 routes 71642 hit/reclaim/escape/fall [630, 123, 99, 665] seconds 23.1
+80 episodes 4480 routes 76356 hit/reclaim/escape/fall [676, 136, 103, 724] seconds 24.7
+85 episodes 4760 routes 81183 hit/reclaim/escape/fall [713, 143, 109, 759] seconds 26.5
+90 episodes 5040 routes 85874 hit/reclaim/escape/fall [768, 153, 116, 809] seconds 28.0
+95 episodes 5320 routes 90562 hit/reclaim/escape/fall [810, 159, 122, 859] seconds 29.3
+100 episodes 5600 routes 95428 hit/reclaim/escape/fall [852, 165, 124, 893] seconds 30.9
+Weights identical = True

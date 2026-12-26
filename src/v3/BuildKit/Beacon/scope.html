@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝光追猎 · 山谷轨迹回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3432;background:#f1f0e9;font:15px/1.65 "Microsoft Yahei UI","PingFang SC",sans-serif}
+main{width:min(1170px,94%);margin:3.5vh auto 5vh}header,nav,.row,.legend,.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bfc9be;padding-bottom:12px}
+h1,h2,p{margin:0}h1{font:700 32px/1.4 SimSun,serif;letter-spacing:3px}h2{font-size:23px;letter-spacing:1px;line-height:1.45}
+small{color:#5d6b62;letter-spacing:1px;font-size:13px}nav{gap:0;margin:12px 0 18px}button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:4px;padding:7px 15px}
+button:hover{background:#e2e5db}button[aria-pressed=true],#play{background:#1b5046;color:white}select{border:1px solid #93a79d;padding:5px}
+button:focus-visible,select:focus-visible{outline:3px solid #609b90}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:26px}section{min-width:0}
+#panel{position:relative;background:#172f30;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;aspect-ratio:1.72}
+.legend{position:absolute;left:16px;top:13px;gap:17px;color:#f4f0df;font-size:13px}
+.dot:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:100%;background:var(--c)}
+.tools{margin-top:14px;flex-wrap:nowrap;gap:10px}.tools button{padding:6px 12px;flex:none}
+input{min-width:64px;flex:1;accent-color:#216754;cursor:pointer}
+output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+aside{padding:2px 2px 0 0}aside small{font-variant-numeric:tabular-nums}h2{margin:8px 0 12px}
+aside p{font-size:14px;color:#3b504d}aside hr{border:0;border-top:1px solid #c5cfc4;margin:17px 0}
+dl{margin:8px 0}dt{font-size:13px;color:#4f655d}dd{margin:0;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.row{justify-content:space-between;gap:8px}.row select{max-width:75%}
+footer{margin-top:23px;border-top:1px solid #bfc9be;padding-top:15px;color:#4f655d;font-size:13px}footer strong{color:#1c3432}#time{font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:18px}aside{max-width:none}main{margin-top:18px}nav button{padding:6px 9px}h1{font-size:25px}.tools{flex-wrap:wrap}canvas{aspect-ratio:1.32}.legend{font-size:12px;gap:9px}#time{order:5}}
+</style>
+<main>
+<header><h1>宝光追猎</h1><small>《杀死那只妖》　/　逐光 0.10.6　·　追猎实验</small></header>
+<nav id="cases" aria-label="选取实测片段"></nav>
+<div class="grid">
+<section><div id="panel"><canvas id="map" aria-label="两组选路轨迹，地图朝向以玩家起跑方向为右"></canvas>
+<div class="legend"><span class="dot" style="--c:#fff0b9">持石人</span><span class="dot" style="--c:#ff9060">学习组</span><span class="dot" style="--c:#81cfeb" id="other">快速直追</span></div>
+</div>
+<div class="tools"><button id="play">播放</button><button id="rewind">重来</button>
+<input type="range" min="0" max="1620" step="1" aria-label="时间轴" id="slider">
+<output id="time"></output><select id="speed" aria-label="回放速度"><option value=".5">0.5 ×</option><option value="1">1 ×</option><option value="2" selected>2 ×</option></select></div>
+</section>
+<aside>
+<small id="id"></small><h2 id="title"></h2><p id="desc"></p><hr>
+<div class="row"><span>对照组</span><select id="baseline"><option value="5">快速直追</option><option value="2">清空选路记忆</option><option value="3">只给首次宝光</option></select></div>
+<div class="row"><dl><dt>学习组命中</dt><dd id="score"></dd></dl><dl><dt>对照组命中</dt><dd id="base"></dd></dl></div>
+<p id="info"></p>
+<hr><small>576 组单狼测试 · 曾抢到前方</small>
+<div class="row"><dl><dt>学习组</dt><dd>44.1%</dd></dl><dl><dt id="name"></dt><dd id="rate"></dd></dl></div>
+</aside></div>
+<footer><strong>如何读图</strong>　实测轨迹每 0.1 秒取样，出发方向统一朝右。圆环表示宝光发出，等高线每 4 米一条，蓝绿色区域为水面。两组使用同一起点和操控输入，回放截至任一组首次命中或双方行程结束，便于对照接触前的轨迹。右侧命中时间取各自完整试验。<br>
+<strong>如何统计</strong>　单狼组均从侧后方出发。首次命中前或命中当刻，狼进入玩家行进方向的前半区，水平距离小于 3.5 米，高差小于 2 米，且玩家仍沿输入方向移动，记为抢到前方。双狼和谷界场景另测。六段回放为挑选的案例，非随机抽样。</footer>
+</main>
+<script>
+const db=/*LOGS*/;
+const $=id=>document.getElementById(id), cv=$('map'),c=cv.getContext('2d'),back=document.createElement('canvas');
+const meta=[
+['直线奔跑','从左后方切到身前','霜狼起步时落后约 10 米，横向相距约 26 米。注意橙线从何时起转向玩家即将经过的位置。'],
+['湖岸弯道','同一段弯道，两种跑法','脚下地形和玩家朝向都在变化。沿着两条狼的轨迹往回看，能看到它们从哪一段开始分开。'],
+['突然折返','狼也会被假动作骗过','持石人在第 6.32 秒掉头。这次学习组错过了进攻机会，快速直追的狼反而更早碰到了玩家。'],
+['变向闪避','方向一直在变','持石人连续变向并穿插闪避。观察狼在宝光两次出现之间如何调整路线。'],
+['双狼追击','两只狼各自选路','每组都有两只霜狼，共享训练权重，各自记录线索。细线是第二只狼。单次路线分开，尚不足以证明学会了分工。'],
+['谷界夺回','风霜狼截住残血玩家','这一场特意降低了持石人的初始气血。命中之后，学习组成功拾取并持有五彩石两秒。不能据此推断满血玩家的撤离难度。']
+];
+const control={'5':['26.6%','每次看见持石人时，约每 0.2 秒朝当前位置转向。两组使用相同的近身策略。'],'2':['32.1%','每次选路前清空 GRU 状态。当前可见速度和本次宝光携带的运动估计仍然保留。'],'3':['15.6%','保留首次宝光和普通视觉、听觉，去掉后续宝光续引。失去线索后会退出专门追猎。']};
+let idx=0,key,trial,mode='5',time=0,end=0,running=false,stamp=0,W,H,scale,X,Y;
+const keys=Object.keys(db),btns=[];
+meta.forEach((m,j)=>{let b=document.createElement('button');b.textContent=m[0];$('cases').append(b);btns.push(b);b.onclick=()=>select(j)});
+const px=x=>X+x*scale,py=y=>Y+y*scale;
+function interpolate(rows,t){
+let i=Math.min(rows.length-1,Math.floor(t/6));while(i>0&&rows[i][0]>t)i--;while(i+1<rows.length&&rows[i+1][0]<=t)i++;
+let a=rows[i],b=rows[Math.min(i+1,rows.length-1)],f=Math.min(1,(t-a[0])/Math.max(1,b[0]-a[0]));
+return a.map((v,n)=>v+(b[n]-v)*f)}
+function resize(){
+W=cv.clientWidth;H=cv.clientHeight;
+const ratio=Math.min(2,window.devicePixelRatio||1);
+cv.width=Math.round(W*ratio);cv.height=Math.round(H*ratio);back.width=cv.width;back.height=cv.height;
+c.setTransform(ratio,0,0,ratio,0,0);
+let xs=[],ys=[];
+for(const id of ['0',mode])for(const track of Object.values(trial.runs[id]))for(let r of track)if(r[0]<=end+6){xs.push(r[1],r[3]);ys.push(r[2],r[4])}
+let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+scale=Math.min((W-67)/(x1-x0+6),(H-98)/(y1-y0+7));X=W/2-(x0+x1)*.5*scale;Y=H/2+8-(y0+y1)*.5*scale;
+const m=back.getContext('2d');m.setTransform(ratio,0,0,ratio,0,0);m.fillStyle='#182f30';m.fillRect(0,0,W,H);
+let land=atob(trial.map),ht=(x,y)=>land.charCodeAt(x*145+y);
+for(let i=0;i<160;i++)for(let j=0;j<144;j++){
+let x=px(i*2-150),y=py(j*2-144),w=2*scale;
+if(x>W||x+w<0||y>H||y+w<0)continue;
+let z=[ht(i,j),ht(i+1,j),ht(i+1,j+1),ht(i,j+1)];
+if(z.includes(255)){m.fillStyle='#204955';m.fillRect(x,y,w+1,w+1);continue}
+let a=Math.min(...z),b=Math.max(...z);
+m.fillStyle='rgba(127,162,119,'+Math.min(.25,.022+z[0]*.0012)+')';m.fillRect(x,y,w+.3,w+.3);
+let points=[[x,y],[x+w,y],[x+w,y+w],[x,y+w]];
+for(let level=8*Math.ceil(a/8);level<b;level+=8){
+let k=0;m.beginPath();for(let h=0;h<4;h++){let n=(h+1)%4;
+if((z[h]>level)==(z[n]>level))continue;
+let u=(level-z[h])/(z[n]-z[h]),xx=points[h][0]+u*(points[n][0]-points[h][0]),yy=points[h][1]+u*(points[n][1]-points[h][1]);
+if(k++%2)m.lineTo(xx,yy);else m.moveTo(xx,yy)}
+m.strokeStyle='rgba(175,203,168,.19)';m.lineWidth=.85;m.stroke()}}
+let grad=m.createLinearGradient(0,0,0,80);grad.addColorStop(0,'#142a2ae0');grad.addColorStop(1,'#142a2a00');m.fillStyle=grad;m.fillRect(0,0,W,80);draw()}
+function circle(x,y,r,color,fill=true){
+c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=color;c.fill()}else{c.lineWidth=1.6;c.strokeStyle=color;c.stroke()}}
+function path(rows,index,t,color,width,dashed){
+let to=interpolate(rows,t);c.beginPath();c.moveTo(px(rows[0][index]),py(rows[0][index+1]));
+for(let row of rows){if(row[0]>t)break;c.lineTo(px(row[index]),py(row[index+1]))}
+let x=px(to[index]),y=py(to[index+1]);c.lineTo(x,y);c.lineWidth=width;c.strokeStyle=color;c.setLineDash(dashed?[6,4]:[]);c.stroke();c.setLineDash([]);
+circle(px(rows[0][index]),py(rows[0][index+1]),3.5,color,false);return [x,y,color]}
+function draw(){
+c.drawImage(back,0,0,W,H);c.lineCap='round';c.lineJoin='round';let dots=[];
+let a=trial.runs[0][0],u=(time%180)/180;
+if(u<.56){let q=interpolate(a,time-time%180);c.globalAlpha=.7*(1-u/.56);circle(px(q[1]),py(q[2]),6+u*scale*15,'#ffe8a1',false);c.globalAlpha=1}
+for(let tag of [mode,'0'])for(let [j,rows] of Object.entries(trial.runs[tag])){
+dots.push(path(rows,3,time,tag==='0'?'#ff9060':'#81cfeb',j==='0'?2.7:1.6,tag!=='0'))}
+dots.push(path(a,1,time,'#fff0b9',3,false));
+for(let [x,y,col] of dots){circle(x,y,6.4,'#112323');circle(x,y,4.6,col)}
+let len=scale>10?5:10;c.strokeStyle='#cfdecb';c.lineWidth=1.2;c.beginPath();c.moveTo(20,H-25);c.lineTo(20+len*scale,H-25);c.stroke();
+c.fillStyle='#eaf2e8';c.font='12px sans-serif';c.fillText(len+' m',21,H-33);
+c.textAlign='right';c.fillText('距下一次宝光 '+((180-time%180)/60).toFixed(1)+' 秒',W-17,H-21);c.textAlign='left';
+$('time').value=(time/60).toFixed(1)+' / '+(end/60).toFixed(1)+' 秒';$('slider').value=time}
+function stop(){running=false;$('play').textContent=time>=end?'重播':'播放'}
+function select(j){
+idx=j;key=keys[j];trial=db[key];mode=$('baseline').value;btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+$('title').textContent=meta[j][1];$('desc').textContent=meta[j][2];$('id').textContent='片段 0'+(j+1)+'　/　种子 '+key;
+let name=$('baseline').selectedOptions[0].textContent;$('name').textContent=$('other').textContent=name;
+$('info').textContent=control[mode][1];$('rate').textContent=control[mode][0];
+const hit=m=>trial.score[m][0],fmt=m=>hit(m)<0?'未命中':(hit(m)/60).toFixed(2)+' 秒';
+$('score').textContent=fmt(0);$('base').textContent=fmt(mode);
+end=Math.min(...[0,mode].map(m=>hit(m)<0?trial.runs[m][0].at(-1)[0]:hit(m)));time=Math.floor(end*.78);
+$('slider').max=end;stop();resize()}
+function tick(now){if(!running)return;time=Math.min(end,time+Math.min(100,now-stamp)*.06*Number($('speed').value));stamp=now;draw();if(time>=end)stop();else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(running){stop();return}if(time>=end)time=0;running=true;stamp=performance.now();$('play').textContent='暂停';requestAnimationFrame(tick)};
+$('rewind').onclick=()=>{time=0;stop();draw()};$('slider').oninput=e=>{time=+e.target.value;stop();draw()};$('baseline').onchange=()=>select(idx);window.addEventListener('resize',resize);select(0);
+</script></html>

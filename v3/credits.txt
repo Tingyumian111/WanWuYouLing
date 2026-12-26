@@ -1,0 +1,277 @@
+﻿杀死那只妖   ·   入谷寻珍   /   Kill the Yao
+风起湖心    Manny    0.9.0
+
+构想与玩法取舍     Tingyumian
+UE 工程、程序造型、运动叠加、界面、声音、回放与自动验证     Codex 协助制作
+采集点、灵果、灵丝、矿脉、封山岩、背袋和谷界提示由本项目生成或在原场景上加工。近战结合剑刃轨迹与近距离接触判定。移动、体力、战斗判定、角色补光与演示回放由项目在运行时计算。
+地图按同一套地形数据绘制，徒步路线取自游戏地面移动测试。湖泊、山体、石廊、天井与芦苇由项目生成。
+本清单适用于随附的游戏、界面截图及演示片。模型的原始署名文本附在文末。
+
+妖兽与决策
+原始妖兽造型由 Tingyumian 提供的 Tripo 模型衍生。J 的单刃与握拳、Q 的肩领和绸带、各体型的骨骼、权重、动画及 UE 播放适配在本地工程内制作和校正。
+狼扑和红心起手的短提示音由 Sound 生成，已做裁切、变速、转码及距离混音。
+狼族和红心幽灵各使用一份在本机训练的循环策略。训练采用集中评价与分散执行，每只妖兽各自保存短期记忆。游戏在本机执行推理，连招、碰撞、感知、物品收支和低层移动由程序结算。
+
+角色与引擎
+角色使用 Epic Games 随 Unreal Engine 5.9 提供的第三人称模板 Manny 与原配材质。行走、慢跑、跳跃、下落和着地采用模板动画，步行已调整步幅。
+持剑、剑术、受击、蹲姿来源于 Quaternius 的 Universal Animation Library 1 和 2（Standard，CC0）。本项目重新适配骨骼、步幅、接地、组合节奏和可控制的根运动。
+https://quaternius.com/
+近景使用 Epic 随本机 UE 5.9 所附 Procedural Vegetation Editor / StarterContent 的针叶树、落叶树、灌木与草本植物。另使用 Water 插件中的波纹、泡沫纹理与引擎 Single Layer Water 材质模型。
+这些引擎内容遵循 Unreal Engine 的条款，与下方 Poly Haven 的 CC0 资源分别列示。
+杀死那只妖 uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+https://www.unrealengine.com/eula/unreal
+相关引擎组件的其他声明见随包 NOTICES.txt。
+
+随原工程打包的资产（本次试走未启用）
+Chinese Sword · re1monsen · CC BY 4.0
+由用户提供的下载包导入，调整轴向、握点和比例，焊接顶点、简化网格、重算法线并重做金属、握把和护手的材质。
+Fantasy Sword · Komossion · CC BY 4.0
+由用户提供的下载包导入，调整轴向、握点与长宽比例，重组网格并适配原贴图和发光效果。
+以上两件模型的进阶样式添加了剑纹、粒子及挥击轨迹。四种盾的盾面、握把和纹饰按几何参数生成。
+https://creativecommons.org/licenses/by/4.0/
+These two swords were transformed and adapted for real-time play. The above changes are by the demo team. No endorsement is implied.
+
+环境
+Poly Haven · CC0   https://polyhaven.com/license
+材质、部分植被与岩石、天空光照来源如下。本次试走使用原创溪谷地形和植被布置，另含原工程附带的材质。
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/forest_ground_04
+https://polyhaven.com/a/stony_dirt_path
+https://polyhaven.com/a/rock_face_04
+https://polyhaven.com/a/pine_bark
+https://polyhaven.com/a/snow_02
+https://polyhaven.com/a/lichen_rock
+https://polyhaven.com/a/wood_planks_grey
+https://polyhaven.com/a/brown_leather
+https://polyhaven.com/a/river_small_rocks
+https://polyhaven.com/a/chinese_cedar_bark
+https://polyhaven.com/a/rock_moss_set_01
+https://polyhaven.com/a/rock_face_01
+https://polyhaven.com/a/boulder_01
+https://polyhaven.com/a/tree_stump_01
+https://polyhaven.com/a/dead_tree_trunk_02
+https://polyhaven.com/a/fern_02
+https://polyhaven.com/a/celandine_01
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+
+字体
+Ma Shan Zheng · Copyright 2018 The MaShanZheng Project Authors
+https://github.com/googlefonts/mashanzheng
+SIL Open Font License, Version 1.1. See OFL-MaShanZheng.txt.
+正文优先读取玩家电脑上的中文字体。
+
+音频与画面
+林下环境、缓流、急流、山路脚步、浅滩脚步、山口风和芦苇滩声景使用 OpenAI 音频工具生成，经过剪辑、滤波和电平调整。Chimes 根据海拔、风向、坡面遮蔽、距岸远近和脚步事件实时混音。
+演示使用游戏中实际运动和跟随相机，由预设输入沿路行走。
+《杀死那只妖》  /  山林测试场  /  林木素材
+
+Poly Haven 提供 CC0 模型和纹理。许可说明见 https://polyhaven.com/license 。
+
+冷杉成树    Fir Tree 01
+摄影 Rob Tuytel，建模 Rico Cilliers
+https://polyhaven.com/a/fir_tree_01
+原树型 A、B、C 对应 CanFir0、CanFir1、CanFir2。
+
+冷杉幼树    Fir Sapling Medium
+摄影 Rob Tuytel，建模 Rico Cilliers
+https://polyhaven.com/a/fir_sapling_medium
+原树型 A、B 对应 CanYoung0、CanYoung1。
+
+小型阔叶树    Tree Small 02
+制作 Rico Cilliers
+https://polyhaven.com/a/tree_small_02
+对应 CanElm，名称为工程内部标识，不用于辨认物种。
+
+灌丛    Shrub 02
+制作 Rico Cilliers
+https://polyhaven.com/a/shrub_02
+原植株 A、B 对应 CanBush0、CanBush1。
+
+适配说明
+以原树干和分枝为基础，调整为工程单位，保留原模型的生长方向与树冠轮廓。
+冷杉和小型阔叶树提取细枝的连通部分和主方向，使用沿枝条弯折的局部叶簇与原素材的颜色、法线、遮罩图，替代渲染数百万根针叶。
+近远景分别使用三或四档模型细节。C 型成树重新生成树干纹理坐标。
+工程使用双面透光枝叶材质和动态风动。没有保留旧版人工生成的树冠形状。
+
+BuildKit/Tools/Canopy*.py 为本地预处理工具，游戏运行时无需访问素材网站。
+
+
+
+UNDERSTORY AND WOODLAND FLOOR
+Original 3D assets and materials by Poly Haven contributors. CC0.
+https://polyhaven.com/license
+Adapted for SlayYaoForest. New local placement, vertex tint and breeze, mesh LODs and groundcover clusters.
+
+Dead Tree Trunk — Rob Tuytel
+https://polyhaven.com/a/dead_tree_trunk
+
+Root Cluster 01 — Jenelle van Heerden, Rico Cilliers
+https://polyhaven.com/a/root_cluster_01
+
+Bark Debris 01 — Greg Zaal, Jenelle van Heerden
+https://polyhaven.com/a/bark_debris_01
+
+Dry Branches Medium 01 — Rico Cilliers
+https://polyhaven.com/a/dry_branches_medium_01
+
+Shrub Sorrel 01 — Rico Cilliers
+https://polyhaven.com/a/shrub_sorrel_01
+
+Grass Medium 02 — Rico Cilliers
+https://polyhaven.com/a/grass_medium_02
+
+Shrub 03 — Rico Cilliers
+https://polyhaven.com/a/shrub_03
+
+Flower Heliophila — Jenelle van Heerden
+https://polyhaven.com/a/flower_heliophila
+
+Nettle Plant — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/nettle_plant
+
+Shrub 02 — Rico Cilliers
+https://polyhaven.com/a/shrub_02
+
+Searsia Lucida — James Ray Cock, Jenelle van Heerden
+https://polyhaven.com/a/searsia_lucida
+
+Moss 01 — Rob Tuytel
+https://polyhaven.com/a/moss_01
+
+
+
+原包署名
+
+Model Information:
+* title:	Chinese Sword
+* source:	https://sketchfab.com/3d-models/chinese-sword-88ef5c73605b485999d3f72ea269a692
+* author:	re1monsen (https://sketchfab.com/re1monsen)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Chinese Sword" (https://sketchfab.com/3d-models/chinese-sword-88ef5c73605b485999d3f72ea269a692) by re1monsen (https://sketchfab.com/re1monsen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Model Information:
+* title:	Fantasy Sword
+* source:	https://sketchfab.com/3d-models/fantasy-sword-9cd0584664324782b1fdd88782cc5bb3
+* author:	Komossion (https://sketchfab.com/Komossion)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Fantasy Sword" (https://sketchfab.com/3d-models/fantasy-sword-9cd0584664324782b1fdd88782cc5bb3) by Komossion (https://sketchfab.com/Komossion) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Woodland rock scans and outcrops
+
+Original scans and PBR images from Poly Haven, CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Karst0  |  Namaqualand Boulder 03  |  Jenelle van Heerden, Dario Barresi
+https://polyhaven.com/a/namaqualand_boulder_03
+Karst1  |  Namaqualand Boulder 04  |  Jenelle van Heerden
+https://polyhaven.com/a/namaqualand_boulder_04
+Karst2  |  Namaqualand Boulder 05  |  Jenelle van Heerden, Dario Barresi
+https://polyhaven.com/a/namaqualand_boulder_05
+Karst3  |  Namaqualand Boulder 06  |  Greg Zaal, Jenelle van Heerden
+https://polyhaven.com/a/namaqualand_boulder_06
+KarstOre  |  Boulder 01  |  Rico Cilliers
+https://polyhaven.com/a/boulder_01
+KarstPebble  |  Rock Moss Set 02  |  Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_02
+
+Modifications
+Welded scans with original per-corner UVs. Split isolated pinched vertex fans.
+Blender-generated LODs, crevice-aware angle-weighted normals and normalized bounds.
+KarstPebble0..5 use source primitives 0, 1, 3, 4, 5 and 6, in that order.
+Custom alpine toning, PBR detail and local copper/iron and quartz vein shading.
+Additional close detail uses the existing project textures cliff_d and cliff_n.
+
+Geometry audit of final binary inputs, before UE import
+Per LOD: triangles / volume as fraction of box / reversed normal count.
+All pass exact-coordinate physical edge closure, no non-manifold edges,
+single fan per physical vertex, valid UV determinants, finite unit normals,
+consistent UE winding, unit extent with xy centred at zero and z from 0 to 1.
+Separate UV indices coincide spatially at material seams.
+
+Karst0              20000/0.405/0   5200/0.403/0   1200/0.409/0    250/0.398/0
+Karst1              20000/0.417/0   5200/0.417/0   1200/0.422/0    250/0.420/0
+Karst2              20000/0.420/0   5200/0.421/0   1200/0.432/0    250/0.421/0
+Karst3              20000/0.479/0   5200/0.481/0   1200/0.489/0    248/0.501/0
+KarstOre            26000/0.314/0   5200/0.313/0   1200/0.314/0    250/0.325/0
+KarstPebble0         2800/0.447/0    680/0.447/0    130/0.444/0
+KarstPebble1         2800/0.302/0    680/0.305/0    130/0.303/0
+KarstPebble2         2800/0.452/0    680/0.447/0    130/0.457/0
+KarstPebble3         2800/0.397/0    680/0.397/0    130/0.403/0
+KarstPebble4         2800/0.341/0    680/0.334/0    130/0.337/0
+KarstPebble5         2800/0.526/0    680/0.521/0    130/0.521/0
+
+Silhouette profile at five heights on the highest LOD
+Columns give width/depth in % of full bounds at z = .20, .35, .50, .70, .88.
+Values come from exact edge/plane intersections, not vertex bands.
+
+Karst0              95/94   93/98   88/99   85/96   47/70
+Karst1              100/97   93/95   91/90   80/76   50/54
+Karst2              66/72   85/91   100/98   83/93   56/68
+Karst3              86/81   95/92   98/95   94/93   55/78
+KarstOre            89/83   89/88   89/88   74/71   60/41
+KarstPebble0        99/94   93/96   82/96   68/85   52/73
+KarstPebble1        97/99   94/95   87/90   63/66   26/42
+KarstPebble2        66/95   89/93   92/95   94/96   85/99
+KarstPebble3        90/94   98/98   98/97   88/76   52/47
+KarstPebble4        84/53   97/83   96/99   93/81   43/44
+KarstPebble5        88/98   100/99   96/98   85/95   70/89
+
+Placement
+Keep Karst0 and Karst1 as the broad foot of a ledge, buried 25-37%.
+Karst2 and Karst3 have a narrower foot. Sink 34-45% or overlap other masses.
+Set KarstOre 28-36% deep, with the long side facing the path and no material override.
+The mineral deposit varies around local z .61 with a tilt across x.
+Nest KarstPebble2 and KarstPebble4 a little deeper on slopes for their narrower feet.
+Vary azimuth and tilt according to terrain. Use solid clusters on banks.
+
+Rebuild from project root using the Python environment for meshes.py
+python -B BuildKit/Tools/KarstSurface.py --fetch
+blender -b --factory-startup -t 3 --python-exit-code 1 --python BuildKit/Tools/KarstBake.py
+python -B BuildKit/Tools/KarstSurface.py
+
+
+《杀死那只妖》林道实验 · 近景阔叶树
+
+原始模型和纹理来自 Poly Haven，按 CC0 1.0 发布。
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+WoodCrown · 枝干舒展的大树
+Jacaranda Tree，Rico Cilliers 制作，Rob Tuytel 指导
+https://polyhaven.com/a/jacaranda_tree
+保留树干摄影纹理，移除重复树干，沿原枝条重建不同精度的分枝。
+复叶按原有生长位置与姿态重新布面，低处复叶沿纵横两个方向弯曲。
+小叶间隙和细碎轮廓由原始透明遮罩表现。
+
+WoodBend · 临水的斜生树
+Island Tree 02，Rob Tuytel 扫描与处理，Rico Cilliers 清理与处理
+https://polyhaven.com/a/island_tree_02
+沿用扫描树干和枝条。每片近景叶保留原来的叶柄位置、主脉弯曲和纹理位置。
+侧枝与 WoodCrown 共用枝条纹理以减少显存占用。
+
+WoodGrove · 林下果树
+Tree Small 02，Rico Cilliers 制作
+https://polyhaven.com/a/tree_small_02
+沿用 CanBroad、CanBranch 两个材质。按原嫩梢的附着位置和方向，
+构造枝柄与独立叶片，叶面使用 Island Tree 02 的八种叶片纹理。
+留有二十处挂果枝。果实、游戏交互和摆放由关卡控制。
+
+三棵树的五档几何体均以原树名义高度归一到 1 米。
+游戏内的树高、适生位置与果树用途为场景设计，并非原物种的植物学说明。
+工具使用 BuildKit/Tools/WoodFetch.py 取得原始 glTF，
+WoodSurface.py 取得纹理，WoodShading.py 写入材质，
+WoodGeometry.py 缓存主干和侧枝，WoodLeaves.py 与 WoodCrown.py 输出网格，
+WoodCheck.py 检查材质、三角面、法线、包围盒和有效叶面积。
+运行游戏无需联网。

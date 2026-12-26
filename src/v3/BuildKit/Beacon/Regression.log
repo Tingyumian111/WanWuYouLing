@@ -1,0 +1,28 @@
+BeaconCheck.cpp
+Full populations, gate/lift: 16 starts, 16 active routes, 8 contacted player, 736 final stored decisions
+Beacon 29106 checks, 0 errors
+AuroraCheck.cpp
+Outer: 28 animals, iron 16, thread 16, extra jade 2
+Aurora: 982 checks, 0 failures
+SustainCheck.cpp
+Sustain 608 checks, 0 failed
+BladeCheck.cpp
+Wind vs heavy: push 0.262 m, ratio 1.0312, stuns 1
+Blade: 235 checks, 0 errors
+HuntCheck.cpp
+hunt mechanics 10879 checks 0 failures
+WakeCheck.cpp
+Cleave ratio 1.687, opponent travel 1.504, stuns 1
+Wake checks: 143, failures: 0
+ClashCheck.cpp
+T exhausted: sight 150.03 m, tick 275, spirit 14.4, act 0, swings 0
+clash controls and conservation: 113 checks, 0 failures
+FieldCheck.cpp
+Edge travel   940 checks, 0 errors
+Carrying, interrupted craft and repeated loss   970 checks, 0 errors
+IslandCheck.cpp
+north climb 8.33 184.94 h74.64 q77.67 cave1 lift0 door580 stone0 steps48.17
+errors 0
+DescentCheck.cpp
+burst 5 blades
+Descent: 43 checks, 0 errors

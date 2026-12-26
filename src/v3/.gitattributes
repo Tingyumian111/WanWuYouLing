@@ -1,0 +1,5 @@
+# Preserve exact bytes for validation on Windows.
+*.inl -text
+*.csv -text
+*.pt binary
+*.bin binary
